@@ -1,12 +1,12 @@
 {{ define "main" }}
 <article class="paper single">
-  <header class="article-header"><a class="back-link" href="{{ "/" | relURL }}">全部游记</a><h1>{{ .Title }}</h1>
-  {{ if eq .Section "posts" }}<div class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time></div>{{ with .Params.travel_start }}<p class="travel-date">旅行日期：{{ . }}{{ with $.Params.travel_end }} 至 {{ . }}{{ end }}</p>{{ end }}{{ end }}
+  <header class="article-header"><h1>{{ .Title }}</h1>
+  {{ if eq .Section "posts" }}{{ with .Params.travel_start }}<p class="travel-date">旅行日期：{{ . }}{{ with $.Params.travel_end }} 至 {{ . }}{{ end }}</p>{{ end }}{{ end }}
 </header>
   {{ with .Params.cover }}<figure class="article-cover">{{ partial "picture.html" (dict "page" $ "src" . "alt" ($.Params.cover_alt | default $.Title) "eager" true "lightbox" true) }}</figure>{{ end }}
   {{ if and (ne .Params.toc false) (in .TableOfContents "<li>") }}<details class="toc"><summary>文章目录</summary>{{ .TableOfContents }}</details>{{ end }}
   <div class="prose">{{ .Content | replaceRE `<p>\s*(<figure\b)` "$1" | replaceRE `(</figure>)\s*</p>` "$1" | safeHTML }}</div>
-  {{ with .GetTerms "tags" }}<nav class="tag-list" aria-label="文章主题">{{ range . }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}</nav>{{ end }}
-  {{ if eq .Section "posts" }}<nav class="article-nav" aria-label="上一篇与下一篇">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>上一篇</small>{{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>下一篇</small>{{ .Title }}</a>{{ end }}</nav>{{ end }}
+  {{ if eq .Section "posts" }}<footer class="article-footer"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}</footer>{{ end }}
+  {{ if and (eq .Section "posts") (or .PrevInSection .NextInSection) }}<nav class="article-nav" aria-label="上一篇与下一篇">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>上一篇</small>{{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>下一篇</small>{{ .Title }}</a>{{ end }}</nav>{{ end }}
 </article>
 {{ end }}

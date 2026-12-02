@@ -44,11 +44,10 @@ python3 scripts/check-build.py
 
 GitHub 仓库需启用 Pages，Source 选择 GitHub Actions。默认地址配置为 `https://percy-wong-0328.github.io/`。站点名称和作者在 `hugo.toml` 中修改。
 
-当前 `welcome` 是明确标注的站点示例，可删除整个 Bundle。关于页仅使用作者提供的 “Percy WONG”。尚未添加真实旅行文章、个人头像或邮箱。
+首篇正式文章为 `content/posts/ulaanbaatar-2026/index.md`，发布时间为 2026 年 7 月 18 日。原示例文章已替换，旧示例地址跳转到首篇正式文章。关于页使用作者提供的 “Percy WONG”。
 
 ## 素材与主题
 
-- 临时风景图片：[Simon Berger / Unsplash](https://unsplash.com/photos/mountain-under-white-sky-twukN12EN7c)，[源图](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b)。仅用于示例文章，可替换为个人照片。
 - Stacknote：[myimilo/hugo-theme-stacknote](https://github.com/myimilo/hugo-theme-stacknote)，MIT 授权，以 Git 子模块固定提交。项目内覆盖布局、样式与图片适配。
 - 原始照片为同目录 Page Resources，构建模板输出 WebP 尺寸，灯箱大图按需加载。勿将 RAW 或敏感 EXIF 写入公开仓库。
 
