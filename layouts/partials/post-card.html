@@ -1,7 +1,7 @@
 {{ $page := .page }}
 <article class="post-card">
   <header class="card-heading">
-    <div class="card-meta"><time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006.01.02" }}</time>{{ if $page.Params.example }}<span class="example-label">站点示例</span>{{ end }}{{ range $page.GetTerms "destinations" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+    <div class="card-meta"><time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006.01.02" }}</time>{{ if $page.Params.example }}<span class="example-label">站点示例</span>{{ end }}</div>
     <h2><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
   </header>
   {{ with $page.Params.cover }}<a class="card-cover" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "picture.html" (dict "page" $page "src" . "alt" ($page.Params.cover_alt | default $page.Title) "eager" $.eager) }}</a>{{ end }}

@@ -12,10 +12,9 @@ buildFuture = false
 [pagination]
   pagerSize = 6
 [outputs]
-  home = ['HTML', 'RSS', 'JSON']
+  home = ['HTML', 'RSS']
 [taxonomies]
   tag = 'tags'
-  destination = 'destinations'
 [permalinks]
   posts = '/posts/:slug/'
 [params]
@@ -36,9 +35,6 @@ buildFuture = false
 [related]
   threshold = 50
   includeNewer = true
-  [[related.indices]]
-    name = 'destinations'
-    weight = 100
   [[related.indices]]
     name = 'tags'
     weight = 60

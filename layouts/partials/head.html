@@ -14,7 +14,7 @@
 <meta name="description" content="{{ $description }}">
 <meta name="theme-color" content="#f4f5f4">
 <link rel="canonical" href="{{ $canonical }}">
-{{ if or (eq .Layout "search") (eq .Kind "404") }}<meta name="robots" content="noindex,follow">{{ end }}
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex,follow">{{ end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">

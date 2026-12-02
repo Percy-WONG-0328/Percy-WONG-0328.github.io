@@ -1,5 +1,5 @@
 {{ define "main" }}
-<header class="page-heading"><div><p class="eyebrow">TRAVEL NOTES</p><h1>{{ .Title }}</h1></div><a class="subtle-link" href="{{ "/destinations/" | relURL }}">全部目的地</a></header>
+<header class="page-heading"><div><p class="eyebrow">TRAVEL NOTES</p><h1>{{ .Title }}</h1></div><a class="subtle-link" href="{{ "/" | relURL }}">全部游记</a></header>
 {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
 {{ partial "post-list.html" (dict "context" . "pages" (.RegularPages.ByDate.Reverse)) }}
 {{ end }}
