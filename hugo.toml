@@ -1,5 +1,5 @@
 baseURL = 'https://percy-wong-0328.github.io/'
-title = 'percyjournal'
+title = 'percywang'
 theme = 'stacknote'
 languageCode = 'zh-CN'
 defaultContentLanguage = 'zh'
@@ -21,7 +21,8 @@ buildFuture = false
   author = 'Percy WONG'
   description = 'Percy WONG 的旅行与摄影记录。'
   mainSection = 'posts'
-  sidebarImage = 'images/mountain.jpg'
+  sidebarImage = 'images/snow-forest.jpg'
+  avatarImage = 'images/avatar.jpg'
   github = 'https://github.com/Percy-WONG-0328'
   showToc = true
 [imaging]

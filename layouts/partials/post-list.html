@@ -1,4 +1,4 @@
 {{ $pages := .pages }}{{ $context := .context }}
 {{ $pager := $context.Paginate $pages }}
-<div class="post-list">{{ range $i, $p := $pager.Pages }}{{ partial "post-card.html" (dict "page" $p "eager" (eq $i 0)) }}{{ else }}<div class="empty-state"><h2>下一站，正在路上。</h2><p>游记将在这里慢慢展开。</p></div>{{ end }}</div>
+<div class="post-list">{{ range $i, $p := $pager.Pages }}{{ partial "post-card.html" (dict "page" $p "eager" (eq $i 0)) }}{{ else }}<div class="empty-state"><p>暂无游记。</p></div>{{ end }}</div>
 {{ if gt $pager.TotalPages 1 }}<nav class="pagination" aria-label="文章分页">{{ with $pager.Prev }}<a href="{{ .URL }}">上一页</a>{{ end }}<span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>{{ with $pager.Next }}<a href="{{ .URL }}">下一页</a>{{ end }}</nav>{{ end }}

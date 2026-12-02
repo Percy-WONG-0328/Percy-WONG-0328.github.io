@@ -1,4 +1,4 @@
-# percyjournal
+# percywang
 
 Percy WONG 的个人图文游记。Hugo Extended 0.160.0 + Stacknote + GitHub Pages。
 
@@ -48,6 +48,8 @@ GitHub 仓库需启用 Pages，Source 选择 GitHub Actions。默认地址配置
 
 ## 素材与主题
 
-- 临时风景图片：[Simon Berger / Unsplash](https://unsplash.com/photos/mountain-under-white-sky-twukN12EN7c)，[源图](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b)。用于侧栏与示例文章，可替换为个人照片。
+- 临时风景图片：[Simon Berger / Unsplash](https://unsplash.com/photos/mountain-under-white-sky-twukN12EN7c)，[源图](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b)。仅用于示例文章，可替换为个人照片。
 - Stacknote：[myimilo/hugo-theme-stacknote](https://github.com/myimilo/hugo-theme-stacknote)，MIT 授权，以 Git 子模块固定提交。项目内覆盖布局、样式与图片适配。
 - 原始照片为同目录 Page Resources，构建模板输出 WebP 尺寸，灯箱大图按需加载。勿将 RAW 或敏感 EXIF 写入公开仓库。
+
+侧栏背景与头像使用作者提供的照片，分别为 `static/images/snow-forest.jpg` 和 `static/images/avatar.jpg`。

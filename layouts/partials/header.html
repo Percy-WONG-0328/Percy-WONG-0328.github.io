@@ -1,8 +1,7 @@
 <aside class="sidebar" aria-label="站点介绍与导航" style="--sidebar-image:url('{{ .Site.Params.sidebarImage | relURL }}')">
   <div class="sidebar-inner">
-    <a class="avatar" href="{{ "/about/" | relURL }}" aria-label="关于 Percy WONG"><span>PW</span></a>
+    <a class="avatar" href="{{ "/about/" | relURL }}" aria-label="关于 Percy WONG"><img src="{{ .Site.Params.avatarImage | relURL }}" width="128" height="128" alt="{{ .Site.Params.author }} 的头像" decoding="async"></a>
     <a class="site-name" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
-    <p class="author">{{ .Site.Params.author }}</p>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单 <span aria-hidden="true">☰</span></button>
     <nav id="site-nav" class="site-nav" aria-label="主导航">
       {{ $current := . }}
@@ -12,5 +11,4 @@
       {{ end }}
     </nav>
   </div>
-  <div class="sidebar-bottom"><span>旅行 · 摄影 · 记录</span><a href="{{ "index.xml" | relURL }}">RSS</a></div>
 </aside>

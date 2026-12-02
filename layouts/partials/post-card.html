@@ -7,6 +7,5 @@
   {{ with $page.Params.cover }}<a class="card-cover" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "picture.html" (dict "page" $page "src" . "alt" ($page.Params.cover_alt | default $page.Title) "eager" $.eager) }}</a>{{ end }}
   <div class="card-bottom">
     {{ with $page.Params.summary }}<p class="card-summary">{{ . | plainify }}</p>{{ end }}
-    <div class="card-foot"><span>约 {{ $page.ReadingTime }} 分钟阅读</span><a href="{{ $page.RelPermalink }}">阅读全文</a></div>
   </div>
 </article>

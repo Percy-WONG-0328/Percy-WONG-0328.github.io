@@ -5,14 +5,14 @@ slug: welcome
 draft: false
 example: true
 summary: "用文字收藏旅途，用照片留住沿途的光。"
-description: "percyjournal 的站点示例：展示游记、摄影、图注与画廊排版。"
+description: "percywang 的站点示例：展示游记、摄影、图注与画廊排版。"
 cover: cover.jpg
 cover_alt: "阳光下的高山与层叠山脊"
 tags: [旅行手记, 摄影]
 toc: true
 ---
 
-这里是 **percyjournal**，Percy WONG 的旅行与摄影记录。
+这里是 **percywang**，Percy WONG 的旅行与摄影记录。
 
 这篇站点示例用于预览图文布局；正式游记准备好后，可以替换或删除。
 

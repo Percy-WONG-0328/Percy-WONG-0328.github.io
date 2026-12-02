@@ -1,4 +1,4 @@
 {{ define "main" }}
-<header class="page-heading"><div><p class="eyebrow">TOPICS</p><h1>旅行主题</h1></div></header>
-<section class="paper"><p class="section-intro">寻找相同的旅行兴致。</p><div class="topic-grid">{{ range .Data.Terms.Alphabetical }}<a class="topic" href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><small>{{ .Count }} 篇游记</small></a>{{ else }}<p>旅行主题，将在这里展开。</p>{{ end }}</div></section>
+<header class="page-heading"><div><h1>旅行主题</h1></div></header>
+<section class="paper"><div class="topic-grid">{{ range .Data.Terms.Alphabetical }}<a class="topic" href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><small>{{ .Count }} 篇游记</small></a>{{ else }}<p>暂无主题。</p>{{ end }}</div></section>
 {{ end }}

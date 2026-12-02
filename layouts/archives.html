@@ -1,4 +1,4 @@
 {{ define "main" }}
-<header class="page-heading"><div><p class="eyebrow">THE ARCHIVE</p><h1>归档</h1></div><span class="page-note">按时间，拾起旅途。</span></header>
-<section class="paper archive">{{ $pages := where .Site.RegularPages "Section" "posts" }}{{ range $pages.GroupByDate "2006" "desc" }}<h2>{{ .Key }}</h2>{{ range .Pages.ByDate.Reverse }}<a class="archive-row" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><span>{{ .Title }}</span>{{ if .Params.example }}<small>示例</small>{{ end }}</a>{{ end }}{{ else }}<p>旅行的时间线，将从这里开始。</p>{{ end }}</section>
+<header class="page-heading"><h1>归档</h1></header>
+<section class="paper archive">{{ $pages := where .Site.RegularPages "Section" "posts" }}{{ range $pages.GroupByDate "2006" "desc" }}<h2>{{ .Key }}</h2>{{ range .Pages.ByDate.Reverse }}<a class="archive-row" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><span>{{ .Title }}</span>{{ if .Params.example }}<small>示例</small>{{ end }}</a>{{ end }}{{ else }}<p>暂无游记。</p>{{ end }}</section>
 {{ end }}
