@@ -1,1 +1,2 @@
-<div class="gallery">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+{{- $images := .Inner | .Page.RenderString (dict "display" "block") -}}
+<div class="gallery">{{ $images | replaceRE "</?p>" "" | safeHTML }}</div>

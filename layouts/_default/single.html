@@ -5,7 +5,7 @@
   {{ if .Params.example }}<p class="example-notice">这是一篇站点示例，用于展示排版与图片功能。</p>{{ end }}</header>
   {{ with .Params.cover }}<figure class="article-cover">{{ partial "picture.html" (dict "page" $ "src" . "alt" ($.Params.cover_alt | default $.Title) "eager" true "lightbox" true) }}</figure>{{ end }}
   {{ if and (ne .Params.toc false) (in .TableOfContents "<li>") }}<details class="toc"><summary>文章目录</summary>{{ .TableOfContents }}</details>{{ end }}
-  <div class="prose">{{ .Content }}</div>
+  <div class="prose">{{ .Content | replaceRE `<p>\s*(<figure\b)` "$1" | replaceRE `(</figure>)\s*</p>` "$1" | safeHTML }}</div>
   {{ with .GetTerms "tags" }}<nav class="tag-list" aria-label="文章主题">{{ range . }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}</nav>{{ end }}
   {{ if eq .Section "posts" }}<nav class="article-nav" aria-label="上一篇与下一篇">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>上一篇</small>{{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>下一篇</small>{{ .Title }}</a>{{ end }}</nav>{{ end }}
 </article>
