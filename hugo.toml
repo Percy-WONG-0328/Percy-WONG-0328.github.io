@@ -1,0 +1,46 @@
+baseURL = 'https://percy-wong-0328.github.io/'
+title = 'percyjournal'
+theme = 'stacknote'
+languageCode = 'zh-CN'
+defaultContentLanguage = 'zh'
+hasCJKLanguage = true
+enableRobotsTXT = true
+timeZone = 'Asia/Shanghai'
+buildDrafts = false
+buildFuture = false
+
+[pagination]
+  pagerSize = 6
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+[taxonomies]
+  tag = 'tags'
+  destination = 'destinations'
+[permalinks]
+  posts = '/posts/:slug/'
+[params]
+  author = 'Percy WONG'
+  description = 'Percy WONG 的旅行与摄影记录。'
+  mainSection = 'posts'
+  sidebarImage = 'images/mountain.jpg'
+  github = 'https://github.com/Percy-WONG-0328'
+  showToc = true
+[imaging]
+  resampleFilter = 'Lanczos'
+  quality = 82
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+[related]
+  threshold = 50
+  includeNewer = true
+  [[related.indices]]
+    name = 'destinations'
+    weight = 100
+  [[related.indices]]
+    name = 'tags'
+    weight = 60

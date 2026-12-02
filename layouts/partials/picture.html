@@ -1,0 +1,22 @@
+{{- $page := .page -}}
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $eager := .eager | default false -}}
+{{- with $page.Resources.GetMatch $src -}}
+  {{- $image := . -}}
+  {{- $set := slice -}}
+  {{- range slice 480 800 1200 1600 -}}
+    {{- if le . $image.Width -}}
+      {{- $variant := $image.Resize (printf "%dx webp q82" .) -}}
+      {{- $set = $set | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fallback := $image.Fit "1600x1600 webp q82" -}}
+  {{- $large := $image.Fit "2048x2048 webp q82" -}}
+  {{- $set = $set | append (printf "%s %dw" $fallback.RelPermalink $fallback.Width) | uniq -}}
+  {{- if $.lightbox }}<a class="photo-link" href="{{ $large.RelPermalink }}" data-lightbox data-caption="{{ $.caption | default $alt }}" aria-label="放大图片：{{ $alt }}">{{ end -}}
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " | safeHTMLAttr }}" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) 65vw, 800px" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}" {{ if $eager }}fetchpriority="high"{{ end }} decoding="async">
+  {{- if $.lightbox }}</a>{{ end -}}
+{{- else -}}
+  {{- errorf "文章 %s 引用了不存在的图片：%s" $page.File.Path $src -}}
+{{- end -}}

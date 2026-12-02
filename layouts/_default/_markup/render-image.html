@@ -1,0 +1,1 @@
+<figure class="photo">{{ partial "picture.html" (dict "page" .Page "src" .Destination "alt" .Text "caption" .Title "lightbox" true) }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>

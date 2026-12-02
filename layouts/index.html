@@ -1,0 +1,4 @@
+{{ define "main" }}
+<header class="page-heading"><div><p class="eyebrow">THE TRAVEL JOURNAL</p><h1>游记</h1></div><span class="page-note">把沿途，写成日常。</span></header>
+{{ partial "post-list.html" (dict "context" . "pages" ((where .Site.RegularPages "Section" "posts").ByDate.Reverse)) }}
+{{ end }}

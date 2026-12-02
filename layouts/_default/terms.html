@@ -1,0 +1,4 @@
+{{ define "main" }}
+<header class="page-heading"><div><p class="eyebrow">{{ if eq .Data.Plural "destinations" }}DESTINATIONS{{ else }}TOPICS{{ end }}</p><h1>{{ if eq .Data.Plural "destinations" }}目的地{{ else }}旅行主题{{ end }}</h1></div></header>
+<section class="paper"><p class="section-intro">{{ if eq .Data.Plural "destinations" }}从一个地方，开始一段阅读。{{ else }}寻找相同的旅行兴致。{{ end }}</p><div class="destination-grid">{{ range .Data.Terms.Alphabetical }}<a class="destination" href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><small>{{ .Count }} 篇游记</small></a>{{ else }}<p>第一处足迹，即将点亮。</p>{{ end }}</div></section>
+{{ end }}
